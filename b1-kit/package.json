@@ -1,0 +1,30 @@
+{
+  "name": "b1-kit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compose:up": "docker compose up -d",
+    "compose:down": "docker compose down -v",
+    "svc:dashboard": "cross-env PORT=4100 node services/dashboard/index.js",
+    "svc:email-inbox": "cross-env PORT=4105 node services/email-inbox/index.js",
+    "svc:email-sender": "node services/auto-email-sender/index.js",
+    "svc:slack": "cross-env PORT=4102 node services/slack-mock/index.js",
+    "svc:excel": "cross-env PORT=4103 node services/excel-viewer/index.js",
+    "svc:fulfillment": "cross-env PORT=4106 node services/fulfillment-sink/index.js",
+    "services": "npm-run-all -p svc:dashboard svc:email-inbox svc:email-sender svc:slack svc:excel svc:fulfillment",
+    "dev": "npm run services",
+    "stop": "pkill -f 'node services'",
+    "session:start": "node scripts/session-start.mjs",
+    "session:end": "node scripts/session-end.mjs",
+    "check": "node scripts/pre-session-check.mjs",
+    "archive": "bash scripts/archive-session.sh",
+    "reset": "bash scripts/reset.sh",
+    "reset:dev": "npm run reset && npm run dev",
+    "test": "node tests/acceptance.spec.mjs"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "npm-run-all": "^4.1.5"
+  },
+  "engines": { "node": ">=20" }
+}

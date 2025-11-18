@@ -1,0 +1,2 @@
+order_id,customer_email,product_sku,qty,order_ts_utc,ship_method,street,city,state,postal
+A12345,sam@example.com,P-XL-RED,2,2025-11-13T15:05:00Z,standard,123 Broadway,New York,NY,10027

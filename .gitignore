@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Logs
+b1-kit/logs/*.jsonl
+*.log
+
+# Data files
+b1-kit/services/fulfillment-sink/data/*.csv
+!b1-kit/services/fulfillment-sink/data/.gitkeep
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Participant work (keep their automation folder clean)
+automation/node_modules/
+automation/package-lock.json
